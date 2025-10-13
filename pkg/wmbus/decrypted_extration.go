@@ -145,8 +145,9 @@ func (w *WmbusLogForwarder) handleWmbusmetersMeterReadingsFile(file string) {
 
 				util.Logger.Debug("Got decrypted message", "meter_id", idStr, "name", nameStr)
 				w.deviceManager.AddIdempotent(&nimbusmgw.Device{
-					Id:   idStr,
-					Name: nameStr,
+					Id:           idStr,
+					Name:         nameStr,
+					DeviceTypeId: "", // TODO calculate from fields using util.DeviceTypeId
 				})
 				err = w.mgwClient.SendEvent(idStr, decryptedServiceId, []byte(line.Text))
 				util.Logger.Error("unable to send event ("+decryptedServiceId+")", "err", err)
