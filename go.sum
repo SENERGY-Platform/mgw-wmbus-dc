@@ -10,6 +10,8 @@ github.com/SENERGY-Platform/go-service-base/util v1.1.0 h1:dsfWSfv+k0xr1kgasjIfw
 github.com/SENERGY-Platform/go-service-base/util v1.1.0/go.mod h1:/gs/BaaSNwC+jbjsSgWDPoeMhfq8uJsf0WVQtyjP+wM=
 github.com/SENERGY-Platform/mgw-dc-lib-go v0.0.0-20221129060713-55138534c03c h1:U/fD9tAhN7iaimJJhqDtz8N5S+H/SG7jc8Q6xRDr4zM=
 github.com/SENERGY-Platform/mgw-dc-lib-go v0.0.0-20221129060713-55138534c03c/go.mod h1:/ZPYwFPPfCO/l6N/7vkXzBh1Fg42oAZ0DxYXW8Q5xFE=
+github.com/SENERGY-Platform/models/go v0.0.0-20250417103129-d12164244f83 h1:tV0gu66SvhPoeGWiuDtw0r/K13zMpuyOlgAo0EUsnfM=
+github.com/SENERGY-Platform/models/go v0.0.0-20250417103129-d12164244f83/go.mod h1:bCREPNRN4P8oxLgpC3/ZKK4jXSy4MSPXoiomhohE+aw=
 github.com/eclipse/paho.mqtt.golang v1.5.1 h1:/VSOv3oDLlpqR2Epjn1Q7b2bSTplJIeV2ISgCl2W7nE=
 github.com/eclipse/paho.mqtt.golang v1.5.1/go.mod h1:1/yJCneuyOoCOzKSsOTUc0AJfpsItBGWvYpBLimhArU=
 github.com/fsnotify/fsnotify v1.6.0/go.mod h1:sl3t1tCWJFWoRz9R8WJCbQihKKwmorjAbSClcnxKAGw=

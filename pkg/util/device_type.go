@@ -21,13 +21,15 @@ import (
 	"errors"
 	"regexp"
 
+	"github.com/SENERGY-Platform/models/go/models"
 	"github.com/google/uuid"
 )
 
 var hexRex = regexp.MustCompile(`0x([0-9a-fA-F]+)`)
 
 const (
-	deviceTypePrefix = "urn:infai:ses:device-type:"
+	deviceTypePrefix      = "urn:infai:ses:device-type:"
+	wmbusDecryptedService = "decrypted"
 )
 
 func DeviceTypeId(manufacturer, meterType, version string, namespace uuid.UUID) (deviceTypeId string, err error) {
@@ -64,4 +66,35 @@ func DeviceTypeId(manufacturer, meterType, version string, namespace uuid.UUID) 
 
 	deviceTypeUUId := uuid.NewSHA1(namespace, hexBytes)
 	return deviceTypePrefix + deviceTypeUUId.String(), nil
+}
+
+func DeviceType(deviceTypeId, manufacturer, meterType, version, wmbusDeviceClassId, senergyProtocolId string) models.DeviceType {
+	return models.DeviceType{
+		Id:          deviceTypeId,
+		Name:        manufacturer + " " + meterType + " Version " + version,
+		Description: "WMBus DeviceType",
+		Services: []models.Service{{
+			LocalId:     wmbusDecryptedService,
+			Name:        wmbusDecryptedService,
+			Description: "Gets a decoded wireless meter bus message",
+			Interaction: models.EVENT,
+			ProtocolId:  senergyProtocolId,
+			Outputs:     []models.Content{},
+		}},
+		DeviceClassId: wmbusDeviceClassId,
+		Attributes: []models.Attribute{
+			{
+				Key:   "wmbus/manufacturer",
+				Value: manufacturer,
+			},
+			{
+				Key:   "wmbus/devicetype",
+				Value: meterType,
+			},
+			{
+				Key:   "wmbus/version",
+				Value: version,
+			},
+		},
+	}
 }
