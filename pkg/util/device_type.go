@@ -35,30 +35,30 @@ const (
 func DeviceTypeId(manufacturer, meterType, version string, namespace uuid.UUID) (deviceTypeId string, err error) {
 	hexBytes := []byte{}
 	p := hexRex.FindStringSubmatch(manufacturer)
-	if len(p) != 1 {
+	if len(p) != 2 {
 		return "", errors.New("invalid manufacturer data")
 	}
-	pHex, err := hex.DecodeString(p[0])
+	pHex, err := hex.DecodeString(p[1])
 	if err != nil {
 		return "", err
 	}
 	hexBytes = append(hexBytes, pHex...)
 
 	p = hexRex.FindStringSubmatch(version)
-	if len(p) != 1 {
+	if len(p) != 2 {
 		return "", errors.New("invalid version data")
 	}
-	pHex, err = hex.DecodeString(p[0])
+	pHex, err = hex.DecodeString(p[1])
 	if err != nil {
 		return "", err
 	}
 	hexBytes = append(hexBytes, pHex...)
 
 	p = hexRex.FindStringSubmatch(meterType)
-	if len(p) != 1 {
+	if len(p) != 2 {
 		return "", errors.New("invalid type data")
 	}
-	pHex, err = hex.DecodeString(p[0])
+	pHex, err = hex.DecodeString(p[1])
 	if err != nil {
 		return "", err
 	}
