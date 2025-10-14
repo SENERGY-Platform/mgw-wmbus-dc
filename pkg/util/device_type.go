@@ -19,6 +19,7 @@ package util
 import (
 	"encoding/hex"
 	"errors"
+	"log"
 	"regexp"
 
 	"github.com/SENERGY-Platform/models/go/models"
@@ -68,7 +69,29 @@ func DeviceTypeId(manufacturer, meterType, version string, namespace uuid.UUID) 
 	return deviceTypePrefix + deviceTypeUUId.String(), nil
 }
 
-func DeviceType(deviceTypeId, manufacturer, meterType, version, wmbusDeviceClassId, senergyProtocolId string) models.DeviceType {
+func DeviceType(deviceTypeId, manufacturer, meterType, version, wmbusDeviceClassId, senergyProtocolId string, values map[string]any) models.DeviceType {
+	subContentVariables := []models.ContentVariable{}
+	for key, value := range values {
+		t := models.Type("")
+		switch value.(type) {
+		case string:
+			t = models.String
+		case int64, int, int16, int32, int8, uint32, uint64, uint16, uint8, uint:
+			t = models.Integer
+		case float64, float32:
+			t = models.Float
+		case bool:
+			t = models.Boolean
+		default:
+			log.Println("unknown type")
+			continue
+		}
+		subContentVariables = append(subContentVariables, models.ContentVariable{
+			Name: key,
+			Type: t,
+		})
+	}
+
 	return models.DeviceType{
 		Id:          deviceTypeId,
 		Name:        manufacturer + " " + meterType + " Version " + version,
@@ -79,7 +102,13 @@ func DeviceType(deviceTypeId, manufacturer, meterType, version, wmbusDeviceClass
 			Description: "Gets a decoded wireless meter bus message",
 			Interaction: models.EVENT,
 			ProtocolId:  senergyProtocolId,
-			Outputs:     []models.Content{},
+			Outputs: []models.Content{{
+				ContentVariable: models.ContentVariable{
+					Name:                "root",
+					Type:                models.Structure,
+					SubContentVariables: subContentVariables,
+				},
+			}},
 		}},
 		DeviceClassId: wmbusDeviceClassId,
 		Attributes: []models.Attribute{
