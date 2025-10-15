@@ -92,7 +92,7 @@ func DeviceType(deviceTypeId, manufacturer, meterType, version, wmbusDeviceClass
 		})
 	}
 
-	return models.DeviceType{
+	dt := models.DeviceType{
 		Id:          deviceTypeId,
 		Name:        manufacturer + " " + meterType + " Version " + version,
 		Description: "WMBus DeviceType",
@@ -102,15 +102,7 @@ func DeviceType(deviceTypeId, manufacturer, meterType, version, wmbusDeviceClass
 			Description: "Gets a decoded wireless meter bus message",
 			Interaction: models.EVENT,
 			ProtocolId:  senergyProtocolId,
-			Outputs: []models.Content{{
-				ContentVariable: models.ContentVariable{
-					Name:                "root",
-					Type:                models.Structure,
-					SubContentVariables: subContentVariables,
-				},
-				Serialization:     "json",
-				ProtocolSegmentId: senergyProtocolSegment,
-			}},
+			
 		}},
 		DeviceClassId: wmbusDeviceClassId,
 		Attributes: []models.Attribute{
@@ -128,4 +120,17 @@ func DeviceType(deviceTypeId, manufacturer, meterType, version, wmbusDeviceClass
 			},
 		},
 	}
+
+	if len(subContentVariables) > 0 {
+		dt.Services[0].Outputs = []models.Content{{
+				ContentVariable: models.ContentVariable{
+					Name:                "root",
+					Type:                models.Structure,
+					SubContentVariables: subContentVariables,
+				},
+				Serialization:     "json",
+				ProtocolSegmentId: senergyProtocolSegment,
+			}}
+	}
+	return dt
 }
