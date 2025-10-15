@@ -69,7 +69,7 @@ func DeviceTypeId(manufacturer, meterType, version string, namespace uuid.UUID) 
 	return deviceTypePrefix + deviceTypeUUId.String(), nil
 }
 
-func DeviceType(deviceTypeId, manufacturer, meterType, version, wmbusDeviceClassId, senergyProtocolId string, values map[string]any) models.DeviceType {
+func DeviceType(deviceTypeId, manufacturer, meterType, version, wmbusDeviceClassId, senergyProtocolId, senergyProtocolSegment string, values map[string]any) models.DeviceType {
 	subContentVariables := []models.ContentVariable{}
 	for key, value := range values {
 		t := models.Type("")
@@ -108,6 +108,8 @@ func DeviceType(deviceTypeId, manufacturer, meterType, version, wmbusDeviceClass
 					Type:                models.Structure,
 					SubContentVariables: subContentVariables,
 				},
+				Serialization:     "json",
+				ProtocolSegmentId: senergyProtocolSegment,
 			}},
 		}},
 		DeviceClassId: wmbusDeviceClassId,
