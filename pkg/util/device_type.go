@@ -39,6 +39,9 @@ func DeviceTypeId(manufacturer, meterType, version string, namespace uuid.UUID) 
 	if len(p) != 2 {
 		return "", errors.New("invalid manufacturer data")
 	}
+	if len(p[1])%2 != 0 {
+		p[1] = "0" + p[1]
+	}
 	pHex, err := hex.DecodeString(p[1])
 	if err != nil {
 		return "", err
@@ -102,7 +105,6 @@ func DeviceType(deviceTypeId, manufacturer, meterType, version, wmbusDeviceClass
 			Description: "Gets a decoded wireless meter bus message",
 			Interaction: models.EVENT,
 			ProtocolId:  senergyProtocolId,
-			
 		}},
 		DeviceClassId: wmbusDeviceClassId,
 		Attributes: []models.Attribute{
@@ -123,14 +125,14 @@ func DeviceType(deviceTypeId, manufacturer, meterType, version, wmbusDeviceClass
 
 	if len(subContentVariables) > 0 {
 		dt.Services[0].Outputs = []models.Content{{
-				ContentVariable: models.ContentVariable{
-					Name:                "root",
-					Type:                models.Structure,
-					SubContentVariables: subContentVariables,
-				},
-				Serialization:     "json",
-				ProtocolSegmentId: senergyProtocolSegment,
-			}}
+			ContentVariable: models.ContentVariable{
+				Name:                "root",
+				Type:                models.Structure,
+				SubContentVariables: subContentVariables,
+			},
+			Serialization:     "json",
+			ProtocolSegmentId: senergyProtocolSegment,
+		}}
 	}
 	return dt
 }
