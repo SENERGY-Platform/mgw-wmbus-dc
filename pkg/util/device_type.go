@@ -21,6 +21,7 @@ import (
 	"errors"
 	"log"
 	"regexp"
+	"strings"
 
 	"github.com/SENERGY-Platform/models/go/models"
 	"github.com/google/uuid"
@@ -30,6 +31,7 @@ var hexRex = regexp.MustCompile(`0x([0-9a-fA-F]+)`)
 
 const (
 	deviceTypePrefix      = "urn:infai:ses:device-type:"
+	serviceIdPrefix       = "urn:infai:ses:service:"
 	wmbusDecryptedService = "decrypted"
 )
 
@@ -95,11 +97,14 @@ func DeviceType(deviceTypeId, manufacturer, meterType, version, wmbusDeviceClass
 		})
 	}
 
+	deviceTypeIdSuffix := strings.TrimPrefix(deviceTypeId, deviceTypePrefix)
+
 	dt := models.DeviceType{
 		Id:          deviceTypeId,
 		Name:        manufacturer + " " + meterType + " Version " + version,
 		Description: "WMBus DeviceType",
 		Services: []models.Service{{
+			Id:          serviceIdPrefix + deviceTypeIdSuffix,
 			LocalId:     wmbusDecryptedService,
 			Name:        wmbusDecryptedService,
 			Description: "Gets a decoded wireless meter bus message",
